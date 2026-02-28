@@ -29,23 +29,23 @@
         ));
         ?>
 
-<!--        <nav class="header__nav" id="headerNav">-->
-<!--            <ul class="header__menu">-->
-<!--                <li><a href="index.html" class="header__link header__link--active">Home</a></li>-->
-<!--                <li><a href="nannies.html" class="header__link">Nannies</a></li>-->
-<!--            </ul>-->
-<!---->
-<!--            <div class="header__auth" id="headerAuth">-->
-<!--                <button class="button button--outline" id="loginBtn">Log In</button>-->
-<!--                <button class="button button--primary" id="registrationBtn">Registration</button>-->
-<!--            </div>-->
-<!--        </nav>-->
-<!---->
-<!--        <button class="header__toggle" id="menuToggle" aria-label="Toggle menu">-->
-<!--            <span class="header__toggle-line"></span>-->
-<!--            <span class="header__toggle-line"></span>-->
-<!--            <span class="header__toggle-line"></span>-->
-<!--        </button>-->
+        <nav class="header__nav" id="headerNav">
+            <ul class="header__menu">
+                <li><a href="index.html" class="header__link header__link--active">Home</a></li>
+                <li><a href="nannies.html" class="header__link">Nannies</a></li>
+            </ul>
+
+            <div class="header__auth" id="headerAuth">
+                <button class="button button--outline" id="loginBtn">Log In</button>
+                <button class="button button--primary" id="registrationBtn">Registration</button>
+            </div>
+        </nav>
+
+        <button class="header__toggle" id="menuToggle" aria-label="Toggle menu">
+            <span class="header__toggle-line"></span>
+            <span class="header__toggle-line"></span>
+            <span class="header__toggle-line"></span>
+        </button>
     </div>
 </header>
 
