@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="red">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View your favorite nannies. Keep track of babysitters you're interested in.">
+  <title>Favorites - Nanny Services</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header__container">
+      <a href="index.html" class="header__logo">Nanny.Services</a>
+
+      <nav class="header__nav" id="headerNav">
+        <ul class="header__menu">
+          <li><a href="index.html" class="header__link">Home</a></li>
+          <li><a href="nannies.html" class="header__link">Nannies</a></li>
+          <li><a href="favorites.html" class="header__link header__link--active" id="favoritesLink">Favorites</a></li>
+        </ul>
+
+        <div class="header__auth" id="headerAuth">
+          <!-- User info will be displayed here when logged in -->
+        </div>
+      </nav>
+
+      <button class="header__toggle" id="menuToggle" aria-label="Toggle menu">
+        <span class="header__toggle-line"></span>
+        <span class="header__toggle-line"></span>
+        <span class="header__toggle-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+      <!-- Filters Section -->
+      <section class="section">
+        <div class="filter">
+          <label for="filterSelect" class="filter__label">Filters</label>
+          <div class="filter__select">
+            <button class="filter__button" id="filterButton" aria-haspopup="listbox" aria-expanded="false">
+              <span id="filterLabel">A to Z</span>
+              <svg class="filter__button-icon" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <div class="filter__dropdown" id="filterDropdown" role="listbox">
+              <ul class="filter__list">
+                <li class="filter__item filter__item--active" data-filter="a-z" role="option">A to Z</li>
+                <li class="filter__item" data-filter="z-a" role="option">Z to A</li>
+                <li class="filter__item" data-filter="less-10" role="option">Less than 10$</li>
+                <li class="filter__item" data-filter="greater-10" role="option">Greater than 10$</li>
+                <li class="filter__item" data-filter="popular" role="option">Popular</li>
+                <li class="filter__item" data-filter="not-popular" role="option">Not popular</li>
+                <li class="filter__item" data-filter="all" role="option">Show all</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nannies List -->
+      <section class="section">
+        <div class="grid grid--cards" id="nanniesGrid">
+          <!-- Cards will be dynamically inserted here -->
+        </div>
+
+        <div class="flex flex--center mt-xl">
+          <button class="button button--primary" id="loadMoreBtn">Load more</button>
+        </div>
+      </section>
+
+      <!-- Empty State (hidden by default) -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-state__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4m0 4h.01"/>
+          </svg>
+        </div>
+        <h3 class="empty-state__title">No nannies found</h3>
+        <p class="empty-state__text">Try adjusting your filters to see more results.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Theme Switcher Widget -->
+  <aside class="theme-switcher" role="complementary" aria-label="Theme selector">
+    <span class="theme-switcher__label">Theme</span>
+    <div class="theme-switcher__buttons">
+      <button
+        class="theme-switcher__button theme-switcher__button--red theme-switcher__button--active"
+        data-theme="red"
+        aria-label="Red theme"
+        title="Red theme">
+        <span class="theme-switcher__tooltip">Red</span>
+      </button>
+      <button
+        class="theme-switcher__button theme-switcher__button--blue"
+        data-theme="blue"
+        aria-label="Blue theme"
+        title="Blue theme">
+        <span class="theme-switcher__tooltip">Blue</span>
+      </button>
+      <button
+        class="theme-switcher__button theme-switcher__button--green"
+        data-theme="green"
+        aria-label="Green theme"
+        title="Green theme">
+        <span class="theme-switcher__tooltip">Green</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Appointment Modal -->
+  <div class="modal" id="appointmentModal" role="dialog" aria-labelledby="appointmentModalTitle" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__container">
+      <div class="modal__header">
+        <h2 class="modal__title" id="appointmentModalTitle">Make an appointment with a babysitter</h2>
+        <p class="modal__subtitle">Arranging a meeting with a caregiver for your child is the first step to creating a safe and comfortable environment. Fill out the form below so we can match you with the perfect care for your child.</p>
+        <button class="modal__close" data-close-modal aria-label="Close modal">
+          <svg class="modal__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <form class="form" id="appointmentForm">
+          <div class="form__group">
+            <label for="appointmentAddress" class="form__label form__label--required">Address</label>
+            <input
+              type="text"
+              id="appointmentAddress"
+              class="form__input"
+              placeholder="Enter your address"
+              required>
+            <span class="form__error" id="appointmentAddressError"></span>
+          </div>
+
+          <div class="form__group">
+            <label for="appointmentPhone" class="form__label form__label--required">Phone</label>
+            <input
+              type="tel"
+              id="appointmentPhone"
+              class="form__input"
+              placeholder="+1 (123) 456-7890"
+              required>
+            <span class="form__error" id="appointmentPhoneError"></span>
+          </div>
+
+          <div class="form__group">
+            <label for="appointmentAge" class="form__label form__label--required">Child's age</label>
+            <input
+              type="number"
+              id="appointmentAge"
+              class="form__input"
+              placeholder="Enter child's age"
+              min="0"
+              max="18"
+              required>
+            <span class="form__error" id="appointmentAgeError"></span>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label form__label--required">Meeting time</label>
+            <div class="form__time-picker">
+              <div class="form__time-display">
+                <span id="selectedTime">09:00</span>
+              </div>
+              <div class="form__time-list" id="timeList">
+                <button type="button" class="form__time-item form__time-item--active" data-time="09:00">09:00</button>
+                <button type="button" class="form__time-item" data-time="09:30">09:30</button>
+                <button type="button" class="form__time-item" data-time="10:00">10:00</button>
+                <button type="button" class="form__time-item" data-time="10:30">10:30</button>
+                <button type="button" class="form__time-item" data-time="11:00">11:00</button>
+                <button type="button" class="form__time-item" data-time="11:30">11:30</button>
+                <button type="button" class="form__time-item" data-time="12:00">12:00</button>
+                <button type="button" class="form__time-item" data-time="12:30">12:30</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form__group">
+            <label for="appointmentEmail" class="form__label">Email</label>
+            <input
+              type="email"
+              id="appointmentEmail"
+              class="form__input"
+              placeholder="example@mail.com"
+              autocomplete="email">
+          </div>
+
+          <div class="form__group">
+            <label for="appointmentComment" class="form__label">Comment</label>
+            <textarea
+              id="appointmentComment"
+              class="form__textarea"
+              placeholder="Add any additional information..."
+              rows="4"></textarea>
+          </div>
+
+          <div class="form__actions form__actions--full">
+            <button type="submit" class="button button--primary button--full">Send</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal (same as index.html) -->
+  <div class="modal" id="loginModal" role="dialog" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__container">
+      <div class="modal__header">
+        <h2 class="modal__title" id="loginModalTitle">Log In</h2>
+        <p class="modal__subtitle">Welcome back! Please enter your credentials to access your account and continue your babysitter search.</p>
+        <button class="modal__close" data-close-modal aria-label="Close modal">
+          <svg class="modal__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <form class="form" id="loginForm">
+          <div class="form__group">
+            <label for="loginEmail" class="form__label form__label--required">Email</label>
+            <input
+              type="email"
+              id="loginEmail"
+              class="form__input"
+              placeholder="example@mail.com"
+              required
+              autocomplete="email">
+            <span class="form__error" id="loginEmailError"></span>
+          </div>
+
+          <div class="form__group">
+            <label for="loginPassword" class="form__label form__label--required">Password</label>
+            <div class="form__input-wrapper">
+              <input
+                type="password"
+                id="loginPassword"
+                class="form__input form__input--with-icon"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password">
+              <button type="button" class="form__icon" id="toggleLoginPassword" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <span class="form__error" id="loginPasswordError"></span>
+          </div>
+
+          <div class="form__actions form__actions--full">
+            <button type="submit" class="button button--primary button--full">Log In</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Modal (same as index.html) -->
+  <div class="modal" id="registrationModal" role="dialog" aria-labelledby="registrationModalTitle" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__container">
+      <div class="modal__header">
+        <h2 class="modal__title" id="registrationModalTitle">Registration</h2>
+        <p class="modal__subtitle">Thank you for your interest in our platform! In order to register, we need some information. Please provide us with the following information.</p>
+        <button class="modal__close" data-close-modal aria-label="Close modal">
+          <svg class="modal__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <form class="form" id="registrationForm">
+          <div class="form__group">
+            <label for="registrationName" class="form__label form__label--required">Name</label>
+            <input
+              type="text"
+              id="registrationName"
+              class="form__input"
+              placeholder="Enter your name"
+              required
+              autocomplete="name">
+            <span class="form__error" id="registrationNameError"></span>
+          </div>
+
+          <div class="form__group">
+            <label for="registrationEmail" class="form__label form__label--required">Email</label>
+            <input
+              type="email"
+              id="registrationEmail"
+              class="form__input"
+              placeholder="example@mail.com"
+              required
+              autocomplete="email">
+            <span class="form__error" id="registrationEmailError"></span>
+          </div>
+
+          <div class="form__group">
+            <label for="registrationPassword" class="form__label form__label--required">Password</label>
+            <div class="form__input-wrapper">
+              <input
+                type="password"
+                id="registrationPassword"
+                class="form__input form__input--with-icon"
+                placeholder="Enter your password"
+                required
+                autocomplete="new-password">
+              <button type="button" class="form__icon" id="toggleRegistrationPassword" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <span class="form__error" id="registrationPasswordError"></span>
+          </div>
+
+          <div class="form__actions form__actions--full">
+            <button type="submit" class="button button--primary button--full">Sign Up</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="./js/main.js" type="module"></script>
+</body>
+</html>

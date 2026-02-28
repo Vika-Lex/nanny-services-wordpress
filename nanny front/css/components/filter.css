@@ -1,0 +1,112 @@
+/* Filter Component - БЭМ */
+
+.filter {
+  margin-bottom: var(--spacing-xl);
+}
+
+.filter__label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+  display: block;
+}
+
+.filter__select {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+}
+
+.filter__button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--primary-color);
+  color: var(--text-white);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.filter__button:hover {
+  background-color: var(--primary-dark);
+}
+
+.filter__button-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transition-base);
+}
+
+.filter__button--open .filter__button-icon {
+  transform: rotate(180deg);
+}
+
+.filter__dropdown {
+  position: absolute;
+  top: calc(100% + var(--spacing-xs));
+  left: 0;
+  right: 0;
+  background-color: var(--bg-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all var(--transition-base);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.filter__dropdown--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.filter__list {
+  padding: var(--spacing-sm) 0;
+}
+
+.filter__item {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.filter__item:hover {
+  background-color: var(--bg-light);
+  color: var(--primary-color);
+}
+
+.filter__item--active {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  font-weight: var(--font-weight-medium);
+}
+
+.filter__item--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Separator */
+.filter__separator {
+  height: 1px;
+  background-color: var(--border-light);
+  margin: var(--spacing-xs) var(--spacing-lg);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .filter__select {
+    max-width: 100%;
+  }
+}
