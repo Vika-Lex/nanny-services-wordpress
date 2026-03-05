@@ -159,9 +159,12 @@ function nannyservices_nav_menu_link_class($atts, $item, $args)
 {
     if($args->theme_location === 'primary') {
         $atts['class'] = 'header__link';
-
     }
     return $atts;
 }
 
 add_filter('nav_menu_link_attributes', 'nannyservices_nav_menu_link_class', 10, 3);
+
+if(file_exists(NANNYSERVICES_THEME_DIR . '/inc/post-types.php')) {
+    require_once NANNYSERVICES_THEME_DIR . '/inc/post-types.php';
+}
