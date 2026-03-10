@@ -168,3 +168,7 @@ add_filter('nav_menu_link_attributes', 'nannyservices_nav_menu_link_class', 10, 
 if(file_exists(NANNYSERVICES_THEME_DIR . '/inc/post-types.php')) {
     require_once NANNYSERVICES_THEME_DIR . '/inc/post-types.php';
 }
+
+if(file_exists(NANNYSERVICES_THEME_DIR . '/inc/post-taxonomies.php')) {
+    require_once NANNYSERVICES_THEME_DIR . '/inc/post-taxonomies.php';
+}
